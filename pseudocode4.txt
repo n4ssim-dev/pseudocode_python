@@ -1,0 +1,231 @@
+------------------------------------------------------------------
+///Exercice 1 : Que valent les expressions suivantes si A vaut 15
+------------------------------------------------------------------
+1 ) FAUX
+2 ) VRAI
+3 ) FAUX
+4 ) FAUX
+5 ) VRAI
+
+------------------------------------------------------------------
+///Exercice 2 : Rédigez l’algorithme qui permet de calculer le montant de la facture
+------------------------------------------------------------------
+DEBUT
+    nbParpaing : entier <--- 2000
+    prixUnite : bool <--- VIDE
+
+    SI nbParpaing > 500 ALORS
+        prixUnite = 0.95
+    SINON
+        prixUnite = 1.2
+    FINSI
+
+    facture: bool <-- prixUnite * nbParpaing
+FIN
+
+------------------------------------------------------------------
+///Exercice 3 : Redigez un algorithme qui permet de saisir deux nombres entiers et
+qui affiche si le premier nombre est un multiple du second.
+------------------------------------------------------------------
+
+DEBUT
+    nb1 : entier <-- 10
+    nb2 : entier <-- 3
+
+    SI nb1 % nb2 = 0 ALORS
+        AFFICHER "nb1 est un multiple de nb2"
+    SINON 
+        AFFICHER "nb1 n'est pas un multiple de nb2"
+    FINSI
+
+FIN
+
+------------------------------------------------------------------
+///Exercice 4 : Ecrire l’algorithme :
+
+Soit la fonction f définie par intervalle de manière suivante :
+f(x) = 3 * x + 1 si x < 0 et f(x) = -2*x+7 si x >= 0
+------------------------------------------------------------------
+
+DEBUT
+
+X : entier <-- 20
+
+CasOu X faire 
+    < 0 :
+        3 * x + 1
+    >= 0 :
+        -2 * x + 7
+Fin CasOu
+
+FIN
+
+
+------------------------------------------------------------------
+///Exercice 5 : Ecrire l’algorithme
+------------------------------------------------------------------
+
+DEBUT
+
+age: entier <-- 21
+tarif : bool <--- VIDE
+
+    CasOu age faire
+        < 5 ET >= 0 :
+            tarif <-- 2.5
+        < 12 ET >= 5:
+            tarif <-- 4.0
+        < 18 ET >= 12 :
+            tarif <-- 5.0
+        >= 65 :
+            tarif <-- 7
+        >= 18  ET < 65:
+            tarif <--9.0
+    FIN CasOu
+
+FIN
+
+
+------------------------------------------------------------------
+///Exercice 6 : Ecrire un algorithme qui associe à un commentaire (Excellent, Bien,
+Moyen, Faible) à une note (A,B,C,D)
+------------------------------------------------------------------
+DEBUT
+note : str <-- "A"
+commentaire : str <-- VIDE
+
+    CasOu note faire
+        "A" :
+            commentaire <-- "Excellent"
+        "B" :
+            commentaire <-- "Bien"
+        "C" :
+            commentaire <-- "Moyen"
+        "D" :
+            commentaire <-- "Faible"
+    FIN CasOu
+
+    AFFICHER commentaire
+FIN
+
+
+------------------------------------------------------------------
+Ecrire le même algorithme qui associe un commentaire à un
+intervalle de note (5 à 10, etc)
+------------------------------------------------------------------
+
+DEBUT
+    note : entier <-- 7
+    commentaire : str <-- VIDE
+
+        CasOu note faire
+            >= 0 ET < 5 :
+                commentaire <-- "Faible"
+            >= 5 ET < 8 :
+                commentaire <-- "Moyen"
+            >= 8 ET < 10 :
+                commentaire <-- "Bien"
+            = 10 :
+                commentaire <-- "Excellent"
+        FIN CasOu
+
+        AFFICHER commentaire
+FIN
+
+
+------------------------------------------------------------------
+///Exercice Distributeur de billets : saisir un montant et
+optimiser la distribution en billets de 50, 20 et 10 euros
+------------------------------------------------------------------
+
+DEBUT
+    montant : entier <-- 150
+    reste : entier <-- montant
+
+    b10 : entier <-- 0
+    b20 : entier <-- 0
+    b50 : entier <-- 0
+
+    b50 <-- reste DIV 50
+    reste <-- reste % 50
+
+    b20 <-- reste DIV 20
+    reste <-- reste % 20
+
+    b10 <-- reste DIV 10
+    reste <-- reste % 10
+
+    AFFICHER b50, " billets de 50. ", b20, " billets de 20. ",b10," billets de 10."
+
+    SI reste > 0 ALORS
+        AFFICHER reste," est un montant non distribuable "
+    FINSI
+
+FIN
+
+
+------------------------------------------------------------------
+///Exercice Tris : saisir trois entiers A, B, C et les afficher
+dans l'ordre décroissant
+------------------------------------------------------------------
+
+DEBUT
+A : entier <-- 15
+B : entier <-- 2
+C : entier <-- 20
+
+SI A < B ALORS
+    tempA <-- A
+    A <-- B
+    B <-- tempA
+FINSI
+
+SI A < C ALORS
+    tempA <-- A
+    A <-- C
+    C <-- tempA
+FINSI
+
+SI B < C ALORS
+    tempB <-- B
+    B <-- C
+    C <-- tempB
+FINSI
+
+AFFICHER A,B,C
+
+FIN
+
+
+------------------------------------------------------------------
+///Exercice Drone : saisir distance et niveau de batterie,
+déterminer si la livraison aller-retour est possible
+perte : 1 point / 3 km , recharge : 1 point / minute,
+batterie est exprimé en pourcentage, distance en km
+------------------------------------------------------------------
+
+DEBUT
+    distance : entier <-- 300
+    batterie : entier <-- 80
+
+    // batterie aller-retour = (300 * 2) / 3 = 200
+    // batterie aller        = 300 / 3        = 100
+
+    SI distance > 300 ALORS
+        AFFICHER "Livraison possible, bonne route !"
+
+    SINON SI 200 <= 100 ALORS
+        AFFICHER "Besoin de recharger ", 200 - batterie, " minute(s) avant le départ."
+
+    SINON SI distance >= 300 ALORS
+        AFFICHER "Trajet aller-retour impossible. Livraison possible si point de charge sur le lieu de livraison."
+
+    SINON  <= 100 ALORS
+        AFFICHER "Aller retour impossible. Avec ", 100 - batterie, " minute(s) de recharge et un point de charge sur place, la livraison est possible."
+
+    SINON
+        AFFICHER "La distance à couvrir est trop grande, livraison impossible !"
+    FINSI
+FIN
+
+

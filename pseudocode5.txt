@@ -1,0 +1,232 @@
+p87-
+------------------------------------------------------------------
+///Exercice 1 : 
+Rédiger un algorithme qui permet de donner la table de 
+multiplication d’un nombre donné.
+------------------------------------------------------------------
+DEBUT 
+
+nbrDonnee: int <-- 10
+
+POUR repetition allant de 1 à 10 faire
+    AFFICHER nbrDonnee, " x ", repetition, " = ", nbrDonnee * repetition
+FinPOUR
+
+Fin
+------------------------------------------------------------------
+Rédiger un algorithme qui donne la somme des nombres pairs 
+jusqu’à un nombre donné
+------------------------------------------------------------------
+
+nbrDonnee : entier <-- 10
+sommeNbrPair : entier <-- 0
+
+POUR nbr allant de 0 à nbrDonnee
+    SI nbr % 2 = 0 ALORS
+        sommeNbrPair = sommeNbrPair + nbr
+    FinSI
+FinPOUR
+
+AFFICHER "Somme des nombres pairs : ", sommeNbrPair
+
+
+------------------------------------------------------------------
+Modifier l’algorithme pour qu’il donne la somme des nombres 
+impairs
+------------------------------------------------------------------
+
+nbrDonnee : entier <-- 10
+sommeNbrImpair : entier <-- 0
+
+POUR nbr allant de 0 à nbrDonnee
+    SI nbr % 2 <> 0 ALORS
+        sommeNbrImpair = sommeNbrImpair + nbr
+    FinSI
+FinPOUR
+
+AFFICHER "Somme des nombres impairs : ", sommeNbrImpair
+
+------------------------------------------------------------------
+///Exercice 2 :
+Rediger un algorithme qui demande à l’utilisateur de trouver un 
+nombre mystère défini à l’avance de 1 à 100. L’algorithme doit dire 
+si le nombre est trouvé ou si il est plus grand ou plus petit que le 
+choix de l’utilisateur.
+
+Modifier l’algorithme pour ne laisser que 10 chances de trouver le 
+nombre
+------------------------------------------------------------------
+nbrMystere : entier <-- 78
+nbrTrouvee : bool <--FAUX
+nbrEssai : entier <-- 0
+
+TANTQUE nbrTrouvee = FAUX ET nbrEssai <= 10 FAIRE
+    nbrDonnee : int <-- DEMANDER
+
+    CasOu nbrDonnee FAIRE
+        > nbrMystere : AFFICHER "Votre nombre est plus grand que le nombre mystère !"
+        < nbrMystere : AFFICHER "Votre nombre est moins grand que le nombre mystère !"
+        = nbrMystère : 
+            AFFICHER "Vous avez trouver le nombre mystère !"
+            nbrTrouvee <-- VRAI
+    FIN CasOu
+
+    nbrEssai = nbrEssai + 1
+FIN TANTQUE
+
+
+------------------------------------------------------------------
+///Exercice 3 : 
+Rédiger un algorithme qui permet de saisir une note entre 0 et 20.
+Tant que la note n’est pas valide, redemander.
+
+Améliorer l’algorithme, demander avant combien de note
+l’utilisateur souhaite saisir.
+
+Afficher la moyenne à la fin de l’algorithme
+
+Améliorer encore l’algorithme, la saisie s’arrête quand l’utilisateur
+entre 0 et donne la plus petite note et la plus grande saisie en plus
+de la moyenne
+
+------------------------------------------------------------------
+noteDonnee : entier <-- DEMANDER
+nbrNote : entier <-- DEMANDER
+compteur : entier <-- 0
+sommeNote: entier <-- 0
+
+TANTQUE noteDonnee < 0 ET noteDonnee > 20 ET compteur < nbrNote ET nbrNote <> 0 FAIRE
+    noteDonnee : entier <-- DEMANDER
+    compteur <-- compteur + 1
+    sommeNote <-- sommeNote + noteDonnee
+FIN TANTQUE
+
+noteMoyenne : bool <-- sommeNote / nbrNote
+    
+
+
+------------------------------------------------------------------
+///Exercice 4 : Ecrire un algorithme qui affiche les nombres de 1 à 100 avec les
+exceptions suivantes :
+
+Pour les multiples de 3, on affiche 'Fizz' à la place du nombre.
+Pour les multiples de 5, on affiche 'Buzz' à la place du nombre.
+Pour les multiples de 3 et 5, on affiche 'FizzBuzz' à la place du
+nombre.
+------------------------------------------------------------------
+
+POUR nombre allant de 1 à 100 FAIRE
+    CasOu nombre FAIRE
+        % 3 = 0: AFFICHER "Fizz"
+        % 5 = 0: AFFICHER "Buzz"
+        % 3 ET % 5: AFFICHER "FizzBuzz"
+        Sinon: AFFICHER nombre
+    FIN CasOu
+FIN POUR
+
+------------------------------------------------------------------
+///Exercice Distributeur de boisson
+
+Ecrire un algorithme qui propose à l’utilisateur trois boissons à des
+prix différents.
+Permettre à l’utilisateur de choisir sa boisson puis de saisir les
+pièces qu’il insère pour régler la commande.
+Afficher la monnaie rendue si nécessaire
+------------------------------------------------------------------
+
+boisson1 : str <-- "Coca-Cola"
+boisson2 : str <-- "Eau"
+boisson3 : str <-- "Jus d'orange"
+
+prix1 : réel <-- 1.50
+prix2 : réel <-- 0.80
+prix3 : réel <-- 2.00
+
+AFFICHER "1 - ", boisson1, ": ", prix1, "€"
+AFFICHER "2 - ", boisson2, ": ", prix2, "€"
+AFFICHER "3 - ", boisson3, ": ", prix3, "€"
+
+choix : entier <-- DEMANDER
+
+prixBoisson : réel <-- 0
+
+CasOu choix FAIRE
+    1 : prixBoisson <-- prix1
+    2 : prixBoisson <-- prix2
+    3 : prixBoisson <-- prix3
+    Sinon :
+        AFFICHER "Choix invalide."
+        ARRÊT
+FIN CasOu
+
+montantInsere : réel <-- 0
+
+TANTQUE montantInsere < prixBoisson FAIRE
+    AFFICHER "Veuillez insérer une pièce (montant restant : ", prixBoisson - montantInsere, "€)"
+    piece : réel <-- DEMANDER
+    montantInsere <-- montantInsere + piece
+FIN TANTQUE
+
+monnaie : réel <-- montantInsere - prixBoisson
+
+SI monnaie > 0 ALORS
+    AFFICHER "Voici votre monnaie : ", monnaie, "€"
+FINSI
+
+AFFICHER "Bonne dégustation !"
+
+
+------------------------------------------------------------------
+///Exercice Diviseur :
+
+Ecrire un algorithme qui permet de saisir deux entiers et donne le
+plus grand diviseur commun
+
+Modifier l’algorithme pour donner le plus petit diviseur commun
+
+Ecrire un algorithme qui permet de déterminer si un entier est un
+nombre premier
+------------------------------------------------------------------
+
+entier1 : int <-- 10
+entier2 : int <-- 89
+
+petitNombre : int <-- entier1
+grandNombre : int <-- entier2
+
+SI entier1 > entier2 ALORS
+    petitNombre <-- entier2
+    grandNombre <-- entier1
+FINSI
+
+grandDiviseurCommun : int <-- 1
+
+POUR index allant de 1 à petitNombre FAIRE
+    SI petitNombre % index = 0 ET grandNombre % index = 0 ALORS
+        grandDiviseurCommun <-- index
+    FINSI
+FIN POUR
+
+AFFICHER "PGDC : ", grandDiviseurCommun
+
+petitMultipleCommun : int <-- (entier1 * entier2) / grandDiviseurCommun
+
+AFFICHER "PPMC : ", petitMultipleCommun
+
+estPremier : bool <-- VRAI
+
+SI entier1 < 1 ALORS
+    estPremier <-- FAUX
+SINON
+    POUR index allant de 2 à entier1 - 1 FAIRE
+        SI entier1 % index = 0 ALORS
+            estPremier <-- FAUX
+        FINSI
+    FIN POUR
+FINSI
+
+SI estPremier = VRAI ALORS
+    AFFICHER entier1, " est un nombre premier"
+SINON
+    AFFICHER entier1, " n'est pas un nombre premier"
+FINSI

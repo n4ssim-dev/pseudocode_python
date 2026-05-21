@@ -1,0 +1,106 @@
+------------------------------------------------------------------
+///Exercice 1 : Quels sont les valeurs de A et B à chaques étapes?
+
+    DEBUT
+
+    numTour: ENTIER ← 1
+
+    A : ENTIER ← 7 x numTour
+    B : ENTIER ← A + 1     OU     7x numTour + 1
+    A : ENTIER ← A + B
+
+    FIN
+
+------------------------------------------------------------------
+///Exercice 2 : Que vaudra X à la fin des instructions suivantes :
+
+    1) X : ChainChar ← Soleil
+    X prend la valeur « Pluie »
+    X prend la valeur « Soleil »
+
+    2) X : ChainChar ← Pluie
+    X prend la valeur « Soleil »
+    X prend la valeur « Pluie »
+
+------------------------------------------------------------------
+///Exercice 3 : On a simulé l’exécution des instructions qui modifient la valeur de A
+mais quelques erreurs ont été commises, pouvez vous corriger ces
+erreurs?
+
+    DEBUT
+    A : ENTIER← 4
+    A : ENTIER← 3 * 4 ← 12
+    A : ENTIER ← 12 + 6 ← 18
+    A : ENTIER← 18 / 6 ← 3
+    FIN
+ 
+ ------------------------------------------------------------------
+///Exercice 4 : Quels sont les valeurs de nos variables à la fin de cette liste
+d’instruction?
+
+    • Soit la liste d’instructions suivantes :
+    1) On affecte 2 à X
+    2) On affecte 7 à Y
+    3) On affecte Y – X à X
+    4) On affecte Y + X à Z
+
+    X : ENTIER ← 7 - 2
+    Y : ENTIER ←7
+    Z : ENTIER ← 7 + 7 – 2
+
+------------------------------------------------------------------
+///Exercice 5 : On souhaite permuter les valeurs de deux variables A et B, tentez
+d’écrire un algorithme qui permet cette opération
+
+    DEBUT
+
+    A : ChainChar ← Chocolatine
+    B : ChainChar ← Pain au Chocolat
+
+    tempA : ChainChar ← A	
+    A prend la valeur B
+    B prend la valeur tempA
+
+    FIN
+
+------------------------------------------------------------------
+///Exercice 6 : Donnez la valeur de x et y
+
+    Soit l’algo suivant :
+    x ← 4
+    y ← 2
+    x ← x + y ← 6
+    y ← x − y ← 4
+    x ← x − y ← 2
+
+    x : ENTIER ← 2
+    Y : ENTIER ← 4
+
+
+------------------------------------------------------------------
+///Exercice 7 : Écrire un algorithme qui affiche le nombre de secondes manquantes pour atteindre la minute suivante.
+On dispose d’un nombre de secondes écoulées depuis le début
+d’une minute.
+
+    DEBUT
+    secondesEntree : ENTIER ← 38
+    secondesEntree ← secondesEntree % 60
+
+    secondesManquantes ← 60 - secondesEntree ← 12
+    FIN
+
+------------------------------------------------------------------
+///Exercice 8 : Écrire un algorithme qui affiche le nombre de minutes et le nombre de secondes.
+
+    DEBUT
+
+    secondesEntree : ENTIER ←187
+
+    minutesDansEntree  ← secondes DIV 60
+    secondesRestantes ←secondesEntree % 60
+
+    AFFICHER minutesDansEntree, « minute et »,secondesRestantes, « secondes »
+
+    FIN
+
+------------------------------------------------------------------

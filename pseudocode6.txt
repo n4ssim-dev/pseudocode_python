@@ -1,0 +1,219 @@
+------------------------------------------------------------------
+///Exercice 1 : 
+Écrire un algorithme qui déclare un tableau d’entiers et le remplit avec 7
+valeurs numériques en les mettant toutes à zéro.
+------------------------------------------------------------------
+
+tableau [7] <-- [0,0,0,0,0,0,0]
+
+
+------------------------------------------------------------------
+///Exercice 2 : 
+L’utilisateur doit donc commencer par entrer le nombre de valeurs qu’il
+compte saisir. Il effectuera ensuite cette saisie. Enfin, une fois la saisie
+terminée, le programme affichera le nombre de valeurs négatives et le nombre
+de valeurs positives.
+------------------------------------------------------------------
+
+nbValeurs : int <-- DEMANDER
+valeursTableau [nbValeurs]
+nbPos : int <-- 0
+nbNeg : int <-- 0
+
+POUR n allant de 0 à TailleDe valeursTableau FAIRE
+    valeur : int <-- DEMANDER
+    valeursTableau[n] <-- valeur
+
+    SI valeur >= 0 ALORS
+        nbPos <-- nbPos + 1
+    SINON 
+        nbNeg <-- nbNeg + 1
+
+FIN POUR
+
+AFFICHER nbPos, " Valeurs positives", nbNeg, ", Valeur négatives."
+
+
+------------------------------------------------------------------
+///Exercice 3 : 
+Ecrire un algorithme calculant la somme des valeurs d’un tableau (on suppose
+que le tableau a été préalablement saisi avec 10 nombres réels (float)).
+------------------------------------------------------------------
+sommeValeurs : int <-- 0
+
+POUR n allant de 0 à TailleDe tableau FAIRE
+    sommeValeurs <-- sommeValeurs + tableau[n]
+FIN POUR
+
+AFFICHER sommeValeurs
+
+------------------------------------------------------------------
+///Exercice 4 :
+Ecrire un algorithme qui respecte la demande suivante :
+Créer 2 tableaux d’entiers de même longueur.
+Créer un 3ème tableau dont les valeurs sont la somme des valeurs des 2
+tableaux précédents.
+Exemple somme de 2 tableaux :
+------------------------------------------------------------------
+
+Tableau tableau1[5] : entier
+Tableau tableau2[5] : entier
+
+Tableau tableaux[5] : entier <-- [0,0,0,0,0]
+
+POUR nombre allant de 0 à TailleDe tableaux FAIRE
+    tableaux[nombre] <-- tableau1[nombre] + tableau2[nombre]
+FIN POUR
+
+Tableau tableau3 []: entier 
+
+------------------------------------------------------------------
+///Exercice 5 : 
+Toujours à partir de deux tableaux d’entiers précédemment saisis, écrivez un
+algorithme qui calcule la somme des produits des deux tableaux.
+Pour calculer le résultat, il faut multiplier chaque élément du tableau 1 par
+chaque élément du tableau 2, et additionner le tout.
+------------------------------------------------------------------
+sommeTableaux : int <-- 0
+
+POUR multiplicateur allant de 0 à TailleDe tableau1 FAIRE
+    POUR nombre allant de 0 à TailleDe tableau2 FAIRE
+        sommeTableaux <-- sommeTableaux + nombre * multiplicateur
+    FIN POUR
+FIN POUR 
+
+------------------------------------------------------------------
+///Exercice 6 :
+
+Écrire un algorithme permettant, toujours sur le même principe, à l’utilisateur
+de saisir un nombre déterminé de valeurs.
+Le programme, une fois la saisie terminée, renvoie la plus grande valeur en
+précisant quelle position elle occupe dans le tableau.
+On prendra soin d’effectuer la saisie dans un premier temps, et la recherche
+de la plus grande valeur du tableau dans un second temps.
+------------------------------------------------------------------
+
+nbrValeurs : int <-- DEMANDER
+Tableau valeurs[nbrValeurs] : int
+plusHauteValeur : int <-- 0
+plusHauteValeurPos : int <-- 0
+precValeur : int <-- 0
+
+POUR postion allant de 0 à TailleDe valeurs FAIRE
+    valeurs[position] <-- DEMANDER
+
+    SI valeurs[position] > precValeur ALORS
+        plusHauteValeur <-- valeurs[position]
+        plusHauteValeurPos <-- position
+    FINSI
+
+FIN POUR
+
+AFFICHER plusHauteValeur," est la plus haute valeur, elle occupe la ",plusHauteValeurPos," position dans le tableau."
+
+------------------------------------------------------------------
+///Exercice 7 : 
+Toujours et encore sur le même principe, écrivez un algorithme permettant, à
+l’utilisateur de saisir les notes d’une classe.
+Le programme, une fois la saisie terminée, renvoie le nombre de ces notes
+supérieures à la moyenne de la classe
+------------------------------------------------------------------
+
+Tableau notesClasses[] : reel
+notesCompletes : bool <-- FAUX
+
+TANTQUE noteCompletes <> VRAI FAIRE
+    nouvelleNote : reel <-- DEMANDER
+    notesClasses = notesClasses + nouvelleNote
+    notesCompletes <-- DEMANDER
+FIN TANTQUE
+
+POUR index allant de 0 à TailleDe notesClasses
+    compteur : entier <-- 0
+    sommeNotes : reel <--noteMoyenne + notesClasses[index]
+    noteMoyenne : reel <-- sommeNotes / TailleDe notesClasses
+
+    SI notesClasses[index] < noteMoyenne ALORS
+        compteur = compteur + 1
+    FINSI
+FIN POUR
+
+AFFICHER compteur, " notes sont au dessus de la moyenne."
+
+------------------------------------------------------------------
+///Exercice 8 : 
+Soit un tableau de nombres entier triés par ordre croissant.
+Exemple: [8, 16, 32, 64, 128, 256, 512]
+Chercher si un nombre donné N figure parmi les éléments.
+Si oui, afficher la valeur de l’indice correspondant. Sinon, afficher « Nombre
+non trouvé »
+Améliorer l’algorithme pour qu’il donne le nombre d’occurrence de ce nombre
+si il apparait plusieurs fois
+------------------------------------------------------------------
+
+Tableau nbCroissants [] : entier 
+nbDonnee : entier <-- DEMANDER
+nbTrouvee : bool <-- FAUX
+
+POUR index allant de 0 à TailleDe nbCroissants FAIRE
+    SI nbCroissants[index] = nbDonnee ALORS
+        nbCorrespondantIndex : entier <-- index
+        nbTrouvee <-- VRAI
+    FIN SI
+FIN POUR
+
+SI nbTrouvee = VRAI ALORS
+    AFFICHER "Indice correspondant au nombre donné dans le tableau nbCroissants : ", nbCorrespondantIndex
+SINON 
+    AFFICHER "Nombre non trouvé."
+FINSI
+
+
+------------------------------------------------------------------
+///Exercice Températures : 
+On dispose d’un tableau temperatures[30] contenant les températures
+quotidiennes d’un mois.
+Afficher la température moyenne.
+Afficher la température la plus haute et la plus basse.
+Afficher le nombre de jours où la température dépasse 25°C.
+Afficher le premier jour où la température est négative (ou dire “aucun”).
+------------------------------------------------------------------
+ 
+temperaturePlusHaute : reel <-- VIDE
+temperaturePlusBasse : reel <-- VIDE
+compteur : entier <-- 0
+jourNegatifAtteint : bool <-- False
+
+POUR index allant de 0 à TailleDe temperatures FAIRE
+
+    SI index < TailleDe temperatures ALORS
+        sommeTemperature : reel <-- sommeTemperature + temperatures[index]
+    SINON
+        moyenneTemperature : reel <-- sommeTemperature / TailleDe temperatures
+    FIN SI
+
+    SI index = 0 ALORS
+        temperaturePlusBasse <-- temperatures[index]
+        temperaturePlusHaute <-- temperatures[index]
+    SINON
+        SI temperatures[index] <= temperaturePlusBasse ALORS
+            temperaturePlusBasse <-- temperatures[index]
+        SINON temperatures[index] > temperaturePlusHaute ALORS
+            temperaturePlusHaute <-- temperatures[index]
+        FINSI
+    FIN SI
+
+    SI temperatures[index] > 25 ALORS
+        compteur <-- compteur + 1
+    FIN SI
+
+    SI temperaturs[index] < 0 ET jourNegatifAtteint = FAUX ALORS
+        nbJourNegatif : entier <-- index + 1
+        jourNegatifAtteint <-- VRAI
+    FINSI
+FIn POUR    
+
+AFFICHER "La température moyenne est de ", moyenneTemperature, "°."
+AFFICHER "Température la plus haute : ", temperaturePlusHaute, ". Température la plus basse : ", temperaturePlusBasse
+AFFICER "Il y a ", compteur," jour(s) où la température de 25° est dépassé."
+AFFICHER "Le premier jour où la température a été négative a été le ", jourNegatifAtteint, " jour."
