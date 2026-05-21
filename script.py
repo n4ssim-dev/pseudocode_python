@@ -54,8 +54,9 @@ def exo_notes_1():
     notes: List[int] = [12, 5, 18, 9, 14, 7, 10, 16, 3, 11]
 
     print(notes)
-    #
-    #
+    print(*notes)
+    for note in notes:
+        print(f'{note}\n')
     print(len(notes))
     print(max(notes))
     print(min(notes))
@@ -82,29 +83,59 @@ def exo_notes_1():
 # ------ Mini Exercice -----------
 # --------------------------------
 
+def factorielle(n: int) -> int:
+    if n <= 1:
+        return 1
+    return n * factorielle(n - 1)
+
+tsecInit : int = 10
+
 def compte_a_rebours(tsec: int):
     recursive : bool = True
+    sumNb : int = 0
+    sumRecur : int = 0
 
-    for i in range(tsec, 0):
-        if i < tsec / 2:
+    for i in range(tsec, 0, -1):
+        sumNb+= i
+        if i <= tsec / 2:
             if i % 2 != 0:
-                recursive = False
-                sleep(1)
+                sleep(0.5)
                 print(f'{i}/{tsec}')
 
-            elif recursive == True and i%2 == 0:
-                compte_a_rebours(i)
-                return;
+            elif recursive == True:
+                recursive = False
+                print(f'------------\nAppel récursif de la fonction\n------------')
+                return compte_a_rebours(i)
+            elif recursive == False & i%2 == 0:
+                print(f'{i}/{tsec}')
         else:
-            print(f'{i}, le compte à rebours est terminé !')
-
-        if i > 0:
-            sleep(1)
+            sleep(0.5)
             print(f'{i}/{tsec}')
-        else:
-            print(f'{i}, le compte à rebours est terminé !')
-        
-        return;
 
-compte_a_rebours(60)
+    print(f'0, le compte à rebours est terminé !')
+    factorielleN : int = factorielle(tsecInit)
 
+    results : dict = {
+        'Sommes des nombres(n)': sumNb,
+        'Nb appels recursifs': sumRecur ,
+        'Factorielle de n': factorielleN,
+    }
+
+    return results;
+
+#print(compte_a_rebours(10))
+
+# -----------------------------------
+# Tester un dictionnaire et liste
+# -----------------------------------
+
+etudiant = {
+    "nom": "", 
+    "notes": [], 
+    "moyenne": 0
+}
+
+etudiant['nom']
+etudiant['notes'] = [x+1 for x in range(0,4)]
+etudiant['moyenne'] = [x+1 for x in range(etudiant['moyenne'])] / len(etudiant['notes'])
+print(etudiant)
