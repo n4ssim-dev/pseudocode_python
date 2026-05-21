@@ -208,20 +208,23 @@ DEBUT
     distance : entier <-- 300
     batterie : entier <-- 80
 
-    // batterie aller-retour = (300 * 2) / 3 = 200
-    // batterie aller        = 300 / 3        = 100
+    SAISIR distance
+    SAISIR batterie
 
-    SI distance > 300 ALORS
+    batterieAR    : entier <-- (distance * 2) / 3
+    batterieAller : entier <-- distance / 3
+
+    SI batterie >= batterieAR ALORS
         AFFICHER "Livraison possible, bonne route !"
 
-    SINON SI 200 <= 100 ALORS
-        AFFICHER "Besoin de recharger ", 200 - batterie, " minute(s) avant le départ."
+    SINON SI 100 >= batterieAller ALORS
+        AFFICHER "Aller retour impossible. Avec ", batterieAller - batterie, " minute(s) de recharge et un point de charge sur place, la livraison est possible."
 
-    SINON SI distance >= 300 ALORS
+    SINON SI 100 >= batterieAR ALORS
+        AFFICHER "Besoin de recharger ", batterieAR - batterie, " minute(s) avant le départ."
+
+    SINON SI batterie >= batterieAller ALORS
         AFFICHER "Trajet aller-retour impossible. Livraison possible si point de charge sur le lieu de livraison."
-
-    SINON  <= 100 ALORS
-        AFFICHER "Aller retour impossible. Avec ", 100 - batterie, " minute(s) de recharge et un point de charge sur place, la livraison est possible."
 
     SINON
         AFFICHER "La distance à couvrir est trop grande, livraison impossible !"

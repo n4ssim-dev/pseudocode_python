@@ -1,4 +1,5 @@
 from typing import List
+from time import sleep
 # --------------------------------
 # ------ Exercice 1 --------------
 # --------------------------------
@@ -45,8 +46,65 @@ def exo3():
 
     return EspAnimal;
 
+# --------------------------------
+# ------ Exercice notes ----------
+# --------------------------------
+
 def exo_notes_1():
     notes: List[int] = [12, 5, 18, 9, 14, 7, 10, 16, 3, 11]
+
     print(notes)
-    
-    return;
+    #
+    #
+    print(len(notes))
+    print(max(notes))
+    print(min(notes))
+    noteMoyenne : float = sum(notes) / (len(notes))
+    print(noteMoyenne)
+
+    Admis : List[int] = [x for x in notes if x >= 10]
+    Ajournes : List[int] = [x for x in notes if x < 10]
+
+    print(Admis)
+    print(Ajournes)
+
+    notes.append(15)
+    notes.pop(notes.index(7))
+    notes.insert(1,20)
+    notes.sort()
+    notes.reverse()
+
+    cp_note : List[int] = [x for x in notes if x != notes.max()]
+    secondMaxValue = max(cp_note)
+    print(secondMaxValue)
+
+# --------------------------------
+# ------ Mini Exercice -----------
+# --------------------------------
+
+def compte_a_rebours(tsec: int):
+    recursive : bool = True
+
+    for i in range(tsec, 0):
+        if i < tsec / 2:
+            if i % 2 != 0:
+                recursive = False
+                sleep(1)
+                print(f'{i}/{tsec}')
+
+            elif recursive == True and i%2 == 0:
+                compte_a_rebours(i)
+                return;
+        else:
+            print(f'{i}, le compte à rebours est terminé !')
+
+        if i > 0:
+            sleep(1)
+            print(f'{i}/{tsec}')
+        else:
+            print(f'{i}, le compte à rebours est terminé !')
+        
+        return;
+
+compte_a_rebours(60)
+

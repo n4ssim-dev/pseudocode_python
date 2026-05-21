@@ -179,30 +179,16 @@ Afficher le nombre de jours où la température dépasse 25°C.
 Afficher le premier jour où la température est négative (ou dire “aucun”).
 ------------------------------------------------------------------
  
-temperaturePlusHaute : reel <-- VIDE
-temperaturePlusBasse : reel <-- VIDE
+Tableau temperatures[30]
+
+temperaturePlusHaute : reel <-- MAX de temperatures
+temperaturePlusBasse : reel <-- MIN de VIDE
 compteur : entier <-- 0
 jourNegatifAtteint : bool <-- False
 
-POUR index allant de 0 à TailleDe temperatures FAIRE
+moyenneTemperature : reel <-- Somme de temperatures / TailleDe temperatures
 
-    SI index < TailleDe temperatures ALORS
-        sommeTemperature : reel <-- sommeTemperature + temperatures[index]
-    SINON
-        moyenneTemperature : reel <-- sommeTemperature / TailleDe temperatures
-    FIN SI
-
-    SI index = 0 ALORS
-        temperaturePlusBasse <-- temperatures[index]
-        temperaturePlusHaute <-- temperatures[index]
-    SINON
-        SI temperatures[index] <= temperaturePlusBasse ALORS
-            temperaturePlusBasse <-- temperatures[index]
-        SINON temperatures[index] > temperaturePlusHaute ALORS
-            temperaturePlusHaute <-- temperatures[index]
-        FINSI
-    FIN SI
-
+POUR index allant de 0 à TailleDe -1 temperatures FAIRE
     SI temperatures[index] > 25 ALORS
         compteur <-- compteur + 1
     FIN SI
